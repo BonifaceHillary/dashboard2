@@ -2,9 +2,22 @@
 import React, { useEffect, useState } from 'react';
 import "./featured.scss";
 
-import MoreVertIcon from '@mui/icons-material/MoreVert';
-import CircularProgress from '@mui/material/CircularProgress';
-import Typography from '@mui/material/Typography';
+// import MoreVertIcon from '@mui/icons-material/MoreVert';
+// import CircularProgress from '@mui/material/CircularProgress';
+// import Typography from '@mui/material/Typography';
+
+
+
+import {
+  CircularProgressbar,
+  CircularProgressbarWithChildren,
+  buildStyles
+} from "react-circular-progressbar";
+import "react-circular-progressbar/dist/styles.css";
+
+
+
+
 
 const Featured = () => {
   const [progress, setProgress] = useState(0);
@@ -33,24 +46,17 @@ const Featured = () => {
       <div className="bottom">
         <div className="featuredChart">
 
-          <div style={{ position: "relative", display: "inline-flex" }}>
-            <CircularProgress
-              variant="determinate"
-              value={progress}
-              size={120}
-            />
-
-            <Typography
-              sx={{
-                position: "absolute",
-                top: "50%",
-                left: "50%",
-                transform: "translate(-50%, -50%)",
-              }}
-            >
-              {progress}%
-            </Typography>
-          </div>
+               <ChangingProgressProvider values={[0, 20, 40, 60, 80, 100]}>
+        {percentage => (
+          <CircularProgressbar
+            value={percentage}
+            text={`${percentage}%`}
+            styles={buildStyles({
+              pathTransitionDuration: 0.15
+            })}
+          />
+        )}
+         </ChangingProgressProvider>
 
         </div>
       </div>
