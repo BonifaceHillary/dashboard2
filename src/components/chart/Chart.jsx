@@ -1,12 +1,20 @@
-import React from 'react'
-import "./chart.scss"
+
+
+import React from 'react';
+import "./chart.scss";
 
 const Chart = () => {
   return (
-    <div className='chart'>
-      Chart
-    </div>
-  )
-}
+    <div className="chart">
+      <div className="title">
+        Chart
+      </div>
 
-export default Chart
+      <div className="chartGrid">
+        {/* Chart will go here */}
+      </div>
+    </div>
+  );
+};
+
+export default Chart;

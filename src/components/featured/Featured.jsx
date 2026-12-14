@@ -1,40 +1,50 @@
 
+
+
+
 import React, { useEffect, useState } from 'react';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 import "./featured.scss";
-
-// import MoreVertIcon from '@mui/icons-material/MoreVert';
-// import CircularProgress from '@mui/material/CircularProgress';
-// import Typography from '@mui/material/Typography';
-
-
 
 import {
   CircularProgressbar,
-  CircularProgressbarWithChildren,
   buildStyles
 } from "react-circular-progressbar";
+
 import "react-circular-progressbar/dist/styles.css";
-
-
-
-
 
 const Featured = () => {
   const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(timer);
-          return 100;
-        }
-        return prev + 1;
-      });
-    }, 20);
 
-    return () => clearInterval(timer);
-  }, []);
+
+useEffect(() => {
+  const timer = setInterval(() => {
+    setProgress((prev) => {
+      if (prev >= 100) {
+        return 0;
+      }
+      return prev + 1;
+    });
+  }, 20);
+
+  return () => clearInterval(timer);
+}, []);
+
+
+  // useEffect(() => {
+  //   const timer = setInterval(() => {
+  //     setProgress((prev) => {
+  //        if (prev >= 100) {
+  //          clearInterval(timer);
+  //          return 100;
+  //        }
+  //       return prev + 1;
+  //     });
+  //   }, 20);
+
+  //   return () => clearInterval(timer);
+  // }, []);
 
   return (
     <div className="featured">
@@ -45,20 +55,18 @@ const Featured = () => {
 
       <div className="bottom">
         <div className="featuredChart">
-
-               <ChangingProgressProvider values={[0, 20, 40, 60, 80, 100]}>
-        {percentage => (
           <CircularProgressbar
-            value={percentage}
-            text={`${percentage}%`}
+            value={progress}
+            text={`${progress}%`}
             styles={buildStyles({
-              pathTransitionDuration: 0.15
+              pathTransitionDuration: 0.0,
+              trailColor: "#82ca9d",
+              pathColor: "#210876",
+              textColor: "#210876"
             })}
           />
-        )}
-         </ChangingProgressProvider>
-
         </div>
+        <p className="title">Total sales made today</p>
       </div>
     </div>
   );
